@@ -1,0 +1,32 @@
+{
+  "name": "ai-email-agent",
+  "version": "1.0.0",
+  "description": "AI email agent using ReAct framework with Gmail API integration",
+  "main": "dist/index.js",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts",
+    "auth": "tsx src/index.ts auth",
+    "agent": "tsx src/index.ts run"
+  },
+  "keywords": ["ai", "email", "agent", "react", "gmail", "mcp"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "googleapis": "^140.0.1",
+    "openai": "^4.67.3",
+    "@modelcontextprotocol/sdk": "^1.0.4",
+    "commander": "^12.1.0",
+    "winston": "^3.15.0",
+    "dotenv": "^16.4.5",
+    "open": "^10.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.8.4",
+    "typescript": "^5.6.3",
+    "tsx": "^4.19.1"
+  }
+}
+
