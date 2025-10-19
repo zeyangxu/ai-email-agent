@@ -1,3 +1,7 @@
+/**
+ * Token storage module for managing OAuth2 tokens.
+ * Handles saving, loading, and checking token expiry.
+ */
 import fs from "fs/promises";
 import path from "path";
 import { logger } from "../agent/logger.js";
@@ -13,6 +17,12 @@ export interface TokenData {
   expiry_date: number;
 }
 
+/**
+ * Saves OAuth2 tokens to local storage.
+ * Creates the credentials directory if it doesn't exist.
+ * @param tokens - The token data to save
+ * @throws Error if file write fails
+ */
 export async function saveTokens(tokens: TokenData): Promise<void> {
   try {
     await fs.mkdir(CREDENTIALS_DIR, { recursive: true });
@@ -24,6 +34,11 @@ export async function saveTokens(tokens: TokenData): Promise<void> {
   }
 }
 
+/**
+ * Loads OAuth2 tokens from local storage.
+ * @returns Token data if found, null if no tokens exist
+ * @throws Error if file read fails (other than not found)
+ */
 export async function loadTokens(): Promise<TokenData | null> {
   try {
     const data = await fs.readFile(TOKEN_FILE, "utf-8");
@@ -40,6 +55,10 @@ export async function loadTokens(): Promise<TokenData | null> {
   }
 }
 
+/**
+ * Deletes stored OAuth2 tokens.
+ * Used for logout or re-authentication.
+ */
 export async function deleteTokens(): Promise<void> {
   try {
     await fs.unlink(TOKEN_FILE);
@@ -52,6 +71,11 @@ export async function deleteTokens(): Promise<void> {
   }
 }
 
+/**
+ * Checks if a token has expired.
+ * @param expiryDate - Token expiry timestamp in milliseconds
+ * @returns True if token is expired, false otherwise
+ */
 export function isTokenExpired(expiryDate: number): boolean {
   return Date.now() >= expiryDate;
 }

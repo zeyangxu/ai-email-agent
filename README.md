@@ -95,11 +95,29 @@ You only need to do this once. Tokens are automatically refreshed when expired.
 
 ## Usage
 
-### Basic Command
+The agent supports two modes: **single-shot** and **interactive chat**.
+
+### Single-Shot Mode
+
+Run a single task and exit:
 
 ```bash
 npm run agent "<your instruction>"
 ```
+
+### Interactive Chat Mode
+
+Start a conversation with the agent:
+
+```bash
+npm run chat
+```
+
+In chat mode, you can:
+- Have multi-turn conversations
+- Ask follow-up questions
+- Build on previous context
+- Type `exit` or `quit` to end the session
 
 ### Example Use Cases
 
@@ -128,19 +146,69 @@ npm run agent "Find all spam and promotional emails from the last week"
 npm run agent "Find all emails from alice@example.com about the budget"
 ```
 
+6. **Interactive conversation**
+```bash
+npm run chat
+
+# Then have a conversation:
+👤 You: Find emails from today
+🤖 Agent: [searches and shows results]
+
+👤 You: Reply to the one from John
+🤖 Agent: [creates draft reply]
+
+👤 You: exit
+```
+
 ### CLI Commands
 
 - `npm run auth` - Authenticate with Gmail
-- `npm run agent "<instruction>"` - Run agent with instruction
+- `npm run agent "<instruction>"` - Run agent with instruction (single-shot)
+- `npm run chat` - Start interactive chat session (multi-turn)
+- `npm run prompt` - Display the system prompt sent to the LLM
 - `npm start config` - Show MCP configuration
 - `npm run dev` - Run in development mode with tsx
+
+### View System Prompt
+
+To see the exact prompt sent to the LLM (useful for debugging):
+```bash
+npm run prompt
+```
+
+This will display:
+- The complete system prompt with instructions
+- All available tools and their descriptions
+- Statistics about loaded tools (Gmail + MCP)
+
+You can also view the prompt without MCP tools:
+```bash
+npm start prompt --no-mcp
+```
 
 ### Disable MCP Tools
 
 To run without MCP tools:
 ```bash
+# Single-shot mode
 npm start run "<instruction>" --no-mcp
+
+# Chat mode
+npm start chat --no-mcp
 ```
+
+### Interactive Chat vs Single-Shot
+
+**Use Chat Mode When:**
+- You want to have a back-and-forth conversation
+- You need to refine or follow up on previous requests
+- You're exploring your inbox iteratively
+- You want to build on context from previous queries
+
+**Use Single-Shot When:**
+- You have a one-time task
+- You're running from scripts or automation
+- You want the agent to exit after completing the task
 
 ## MCP Integration
 
@@ -206,6 +274,11 @@ Create a draft email (new or reply).
 
 **Note:** This creates a DRAFT for user review, it does NOT send automatically.
 
+**Output:** After creating the draft, the tool displays:
+- Draft ID and preview URL
+- Complete email content (To, Subject, Body)
+- Formatted for easy review in the console
+
 ## Project Structure
 
 ```
@@ -247,6 +320,17 @@ The agent uses the ReAct (Reasoning and Acting) framework:
 3. **Observation**: Agent receives and analyzes tool results
 4. **Repeat**: Continues until task is complete (max 10 iterations)
 5. **Answer**: Provides final response to user
+
+### Date Awareness
+
+The agent is automatically aware of the current date. The system prompt includes:
+- Current date in human-readable format (e.g., "Monday, January 15, 2024")
+- ISO format date (YYYY-MM-DD) for Gmail queries
+
+This enables natural queries like:
+- "Show me emails from today"
+- "Summarize emails from last week"
+- "Find messages from yesterday"
 
 Example flow:
 ```
@@ -336,6 +420,13 @@ The agent couldn't complete the task in 10 iterations. Try:
 - Simplifying your instruction
 - Being more specific about what you want
 - Breaking complex tasks into smaller ones
+
+### Debug the agent behavior
+Use `npm run prompt` to see the exact instructions being sent to the LLM. This helps understand:
+- What tools the agent knows about
+- What instructions it's following
+- If MCP tools are being loaded correctly
+- The current date being provided to the agent
 
 ## Development
 

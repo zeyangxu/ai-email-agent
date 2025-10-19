@@ -1,3 +1,7 @@
+/**
+ * Send email tool for creating draft emails (new or replies).
+ * IMPORTANT: Creates drafts for user review, does not auto-send.
+ */
 import { GmailClient } from "../../gmail/client.js";
 import { Tool, DraftResult } from "../../types.js";
 import { logToolCall, logToolResult, logError } from "../../agent/logger.js";
@@ -11,6 +15,13 @@ interface SendEmailParams {
   references?: string;
 }
 
+/**
+ * Creates a draft email (new or reply).
+ * This creates a DRAFT for user review and does NOT send automatically.
+ * Handles email threading for replies.
+ * @param params - Email parameters including recipient, subject, body, and optional threading info
+ * @returns Draft result with draft ID and preview URL
+ */
 async function sendEmail(params: SendEmailParams): Promise<DraftResult> {
   logToolCall("send_email", {
     to: params.to,
@@ -54,9 +65,23 @@ async function sendEmail(params: SendEmailParams): Promise<DraftResult> {
       previewUrl: result.previewUrl,
     });
 
-    console.log(`\n✅ Draft created successfully!`);
-    console.log(`   Draft ID: ${result.draftId}`);
-    console.log(`   Preview: ${result.previewUrl}\n`);
+    // Fetch the draft to display its content
+    const draftDetails = await client.getDraft(draft.id);
+    const headers = draftDetails.message.payload.headers;
+    const draftBody = client.decodeBody(draftDetails.message);
+
+    console.log(`\n${"=".repeat(60)}`);
+    console.log(`✅ Draft Email Created Successfully!`);
+    console.log(`${"=".repeat(60)}\n`);
+    console.log(`📧 Draft ID: ${result.draftId}`);
+    console.log(`🔗 Preview URL: ${result.previewUrl}\n`);
+    console.log(`${"─".repeat(60)}`);
+    console.log(`To: ${client.getHeader(headers, "To")}`);
+    console.log(`Subject: ${client.getHeader(headers, "Subject")}`);
+    console.log(`${"─".repeat(60)}\n`);
+    console.log(`Body:`);
+    console.log(draftBody);
+    console.log(`\n${"=".repeat(60)}\n`);
 
     return result;
   } catch (error: any) {

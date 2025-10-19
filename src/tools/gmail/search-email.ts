@@ -1,3 +1,6 @@
+/**
+ * Search email tool for finding emails in Gmail using search queries.
+ */
 import { GmailClient } from "../../gmail/client.js";
 import { Tool, EmailSearchResult } from "../../types.js";
 import { logToolCall, logToolResult, logError } from "../../agent/logger.js";
@@ -9,6 +12,12 @@ interface SearchEmailParams {
   before?: string;
 }
 
+/**
+ * Searches for emails in Gmail using query syntax.
+ * Supports Gmail search operators and date filtering.
+ * @param params - Search parameters including query, date filters, and max results
+ * @returns Array of email search results with metadata
+ */
 async function searchEmail(
   params: SearchEmailParams
 ): Promise<EmailSearchResult[]> {

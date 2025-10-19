@@ -43,6 +43,8 @@ npm run agent "Reply to the email with subject 'Project Deadline' and confirm th
 npm run agent "Summarize all emails I received today"
 ```
 
+**Note:** The agent is automatically aware of today's date and will search accordingly. You don't need to specify the actual date.
+
 ### Weekly Summary
 ```bash
 npm run agent "Give me a summary of emails from the last 7 days and categorize them by importance"
@@ -158,6 +160,20 @@ npm run agent "If there are any urgent emails from my manager today, summarize t
 npm run agent "Find all emails from marketing newsletters and list them for potential cleanup"
 ```
 
+## Date-Aware Queries
+
+The agent automatically knows the current date, so you can use natural language:
+
+```bash
+# These all work without specifying dates
+npm run agent "Find emails from today"
+npm run agent "Show me yesterday's messages"
+npm run agent "Summarize this week's emails"
+npm run agent "Find emails from last Monday"
+```
+
+The agent calculates the actual dates based on today and uses the correct Gmail search syntax.
+
 ## Tips for Best Results
 
 ### Be Specific
@@ -204,17 +220,41 @@ npm run agent "Find unread emails from clients with attachments sent after last 
 
 ## Viewing Draft Emails
 
-After the agent creates a draft, you'll see:
+After the agent creates a draft, you'll see the complete email content displayed in your terminal:
 ```
-✅ Draft created successfully!
-   Draft ID: r123456789
-   Preview: https://mail.google.com/mail/u/0/#drafts?compose=r123456789
+============================================================
+✅ Draft Email Created Successfully!
+============================================================
+
+📧 Draft ID: r123456789
+🔗 Preview URL: https://mail.google.com/mail/u/0/#drafts?compose=r123456789
+
+────────────────────────────────────────────────────────────
+To: john@example.com
+Subject: Re: Project Update
+────────────────────────────────────────────────────────────
+
+Body:
+Hi John,
+
+Thank you for the project update. I've reviewed the documents
+and everything looks great. Let's schedule a meeting next week
+to discuss the next steps.
+
+Best regards
+
+============================================================
 ```
 
+The draft content is shown right in your terminal so you can:
+- **Review immediately** - See exactly what the agent wrote
+- **Verify accuracy** - Check recipient, subject, and body
+- **Access easily** - Click the preview URL to edit and send in Gmail
+
 Click the preview link to:
-- Review the draft
 - Make any edits
 - Send it manually
+- Discard if not needed
 
 Remember: The agent **never** sends emails automatically. You always review and send manually!
 

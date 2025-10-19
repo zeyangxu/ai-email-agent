@@ -10,11 +10,21 @@ export interface MCPTool {
   serverName: string;
 }
 
+/**
+ * MCPClientManager handles connections to MCP (Model Context Protocol) servers.
+ * Discovers and manages tools from external MCP servers.
+ */
 export class MCPClientManager {
   private clients: Map<string, Client> = new Map();
   private transports: Map<string, StdioClientTransport> = new Map();
   private tools: Map<string, MCPTool> = new Map();
 
+  /**
+   * Connects to an MCP server and discovers its tools.
+   * @param serverName - Unique name for this server
+   * @param config - Server configuration (command, args, env)
+   * @throws Error if connection fails
+   */
   async connectServer(
     serverName: string,
     config: MCPServerConfig
@@ -82,6 +92,13 @@ export class MCPClientManager {
     }
   }
 
+  /**
+   * Calls a tool on an MCP server.
+   * @param toolName - The full tool name (including server prefix)
+   * @param args - Arguments to pass to the tool
+   * @returns Result from the tool execution
+   * @throws Error if tool or server not found, or execution fails
+   */
   async callTool(toolName: string, args: any): Promise<any> {
     const tool = this.tools.get(toolName);
 
@@ -111,10 +128,17 @@ export class MCPClientManager {
     }
   }
 
+  /**
+   * Gets all discovered tools from all connected servers.
+   * @returns Array of all MCP tools
+   */
   getAllTools(): MCPTool[] {
     return Array.from(this.tools.values());
   }
 
+  /**
+   * Disconnects from all MCP servers and cleans up resources.
+   */
   async disconnectAll(): Promise<void> {
     for (const [serverName, client] of this.clients) {
       try {

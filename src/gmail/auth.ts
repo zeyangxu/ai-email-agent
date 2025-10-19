@@ -11,9 +11,18 @@ const SCOPES = [
   "https://www.googleapis.com/auth/gmail.modify",
 ];
 
+/**
+ * GmailAuth handles OAuth2 authentication for Gmail API access.
+ * Manages the OAuth2 flow and token management.
+ */
 export class GmailAuth {
   private oauth2Client: any;
 
+  /**
+   * Creates a new GmailAuth instance.
+   * Initializes OAuth2 client with credentials from environment variables.
+   * @throws Error if GMAIL_CLIENT_ID or GMAIL_CLIENT_SECRET are not set
+   */
   constructor() {
     const clientId = process.env.GMAIL_CLIENT_ID;
     const clientSecret = process.env.GMAIL_CLIENT_SECRET;
@@ -33,6 +42,12 @@ export class GmailAuth {
     );
   }
 
+  /**
+   * Starts the OAuth2 authentication flow.
+   * Opens the browser for user consent and handles the callback.
+   * Saves tokens to local storage upon successful authentication.
+   * @returns Promise that resolves when authentication is complete
+   */
   async authenticate(): Promise<void> {
     return new Promise((resolve, reject) => {
       const authUrl = this.oauth2Client.generateAuthUrl({
@@ -95,6 +110,12 @@ export class GmailAuth {
     });
   }
 
+  /**
+   * Gets an authenticated OAuth2 client for Gmail API calls.
+   * Loads tokens from storage and sets up automatic token refresh.
+   * @returns Authenticated OAuth2 client
+   * @throws Error if no tokens are found (user needs to authenticate first)
+   */
   async getAuthClient(): Promise<any> {
     const tokens = await loadTokens();
 

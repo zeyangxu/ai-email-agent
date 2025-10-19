@@ -44,15 +44,27 @@ npm run agent "Search for emails from today"
 You now have a working AI email agent. Try these next:
 
 ```bash
-# Draft an email
+# Single-shot: Run one command and exit
 npm run agent "Draft an email to friend@example.com saying hello"
+
+# Interactive: Have a conversation
+npm run chat
+# Then type your instructions interactively
 
 # Summarize inbox
 npm run agent "Summarize my emails from today"
 
 # Reply to an email
 npm run agent "Reply to the latest email from john@example.com"
+
+# View the system prompt (for debugging)
+npm run prompt
 ```
+
+### Two Modes Available
+
+**Chat Mode** (`npm run chat`): Interactive conversations with context
+**Single-Shot** (`npm run agent "<task>"`): One task, then exit
 
 ## Need Help?
 
@@ -78,13 +90,12 @@ npm run agent "Reply to the latest email from john@example.com"
 
 The agent creates **email drafts** for you to review. It never sends automatically.
 
-After creating a draft, you'll get a preview link:
-```
-✅ Draft created successfully!
-   Preview: https://mail.google.com/mail/u/0/#drafts?compose=abc123
-```
+After creating a draft, the agent displays the complete email content right in your terminal:
+- Draft ID and preview URL
+- To, Subject, and Body
+- Nicely formatted for review
 
-Click the link to review, edit, and send manually.
+Click the preview URL to open the draft in Gmail, make any edits, and send it manually.
 
 ## Architecture Overview
 

@@ -1,3 +1,6 @@
+/**
+ * Get email tool for retrieving full email content by message ID.
+ */
 import { GmailClient } from "../../gmail/client.js";
 import { Tool, EmailDetails } from "../../types.js";
 import { logToolCall, logToolResult, logError } from "../../agent/logger.js";
@@ -6,6 +9,12 @@ interface GetEmailParams {
   messageId: string;
 }
 
+/**
+ * Retrieves the full content of an email by its message ID.
+ * Returns complete email details including headers, body, and threading info.
+ * @param params - Parameters containing the message ID
+ * @returns Complete email details
+ */
 async function getEmailById(params: GetEmailParams): Promise<EmailDetails> {
   logToolCall("get_email_by_id", params);
 
